@@ -39,8 +39,11 @@
     }
 
     /* ── 상단 ── */
+    .hero-shell {
+      max-width: 440px;
+      margin: 0 auto;
+    }
     .hero {
-      margin: 0 -16px;
       padding: 26px 16px 0;
     }
     .hero-photo {
@@ -320,7 +323,8 @@
   </style>
 </head>
 <body>
-  <div class="hero">
+  <div class="hero-shell">
+    <div class="hero">
     <div class="hero-photo">
       <img src="./assets/nail-interior.jpg" alt="무드 네일 스튜디오 내부" />
       <div class="veil"></div>
@@ -329,6 +333,7 @@
       <div class="brand-name">무드 네일</div>
       <div class="brand-en">MOOD NAIL</div>
       <div class="brand-sub">성수동 · 1:1 프라이빗 네일 스튜디오</div>
+    </div>
     </div>
   </div>
 
