@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>온기 식탁 | 연남동 파스타 &amp; 스테이크</title>
+  <meta name="description" content="연남동 골목의 작은 식탁, 온기 식탁. 직접 끓여내는 파스타와 참숯 스테이크. 매일 11:30~21:30 브레이크타임 15:00~17:00." />
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --card: #fffdf9;
+      --ink: #2c231d;
+      --sub: #6b5b4e;
+      --muted: #a3948a;
+      --accent: #a4512e;
+      --accent-soft: #f4e3d7;
+      --olive: #6f7a52;
+      --line: #e8ddcf;
+      --serif: "Nanum Myeongjo", "Noto Serif KR", "Apple SD Gothic Neo", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 16px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── 상단 배너 ── */
+    .hero {
+      position: relative;
+      margin: 0 -16px 4px;
+      height: 300px;
+      overflow: hidden;
+      background: #2c231d;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.92;
+    }
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(24,18,14,0.15) 0%, rgba(24,18,14,0.08) 42%, rgba(24,18,14,0.78) 100%);
+    }
+    .hero-text {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      color: #fffaf3;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      font-weight: 600;
+      opacity: 0.85;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: 12.5px;
+      opacity: 0.9;
+      margin-top: 4px;
+      letter-spacing: -0.1px;
+    }
+
+    /* ── 카드 공통 ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 1px 2px rgba(60, 42, 30, 0.03);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .sec-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+
+    /* ── 디지털 명함 ── */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--olive);
+      background: #eef1e4;
+      border-radius: 999px;
+      padding: 5px 11px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+    .intro {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .intro strong { color: var(--ink); font-weight: 700; }
+    .hours-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-size: 12.5px;
+      color: var(--sub);
+      background: #fbf6ee;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+    }
+    .hours-line b { color: var(--accent); font-weight: 700; }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 8px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.2px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff9f4;
+      grid-column: span 2;
+      font-size: 14.5px;
+    }
+    .btn-ghost {
+      background: #fbf6ee;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* ── 대표 메뉴 사진 카드 ── */
+    .dish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dish {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fbf6ee;
+      border: 1px solid var(--line);
+    }
+    .dish-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .dish-body {
+      padding: 13px 15px 15px;
+    }
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .dish-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .dish-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+    .dish-desc {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-top: 7px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── 가격표 ── */
+    .price-group { margin-bottom: 18px; }
+    .price-group:last-child { margin-bottom: 0; }
+    .group-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f1e8dc;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .p-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.2px; }
+    .p-sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+    .p-val { font-size: 13.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+
+    /* ── 매장 안내 ── */
+    .info-list { display: flex; flex-direction: column; gap: 11px; }
+    .info-row {
+      display: flex;
+      gap: 14px;
+      font-size: 13.5px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #f1e8dc;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label {
+      flex: 0 0 66px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .info-val { flex: 1; color: var(--sub); line-height: 1.55; }
+    .info-val strong { color: var(--ink); font-weight: 700; }
+    .map-strip {
+      margin-top: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #efe6d8, #e5d8c6);
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .map-strip .t { font-size: 13px; font-weight: 800; letter-spacing: -0.3px; }
+    .map-strip .s { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+    .map-pin { font-size: 24px; }
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: -0.2px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 대표 이미지 -->
+  <div class="hero">
+    <img src="./assets/restaurant-interior.jpg" alt="온기 식탁 매장 내부" />
+    <div class="hero-veil"></div>
+    <div class="hero-text">
+      <div class="hero-kicker">Yeonnam · since 2019</div>
+      <div class="hero-name">온기 식탁</div>
+      <div class="hero-sub">직접 끓여내는 파스타 · 참숯 스테이크</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- 1. 디지털 명함 -->
+    <section class="card">
+      <span class="status"><span class="dot"></span>영업중 · 오늘 브레이크 15:00 전</span>
+      <p class="intro">
+        연남동 골목 끝, 창가 자리로 들어오는 오후 햇살과 함께하는 작은 식탁입니다.
+        <strong>매일 아침 직접 뽑는 생면</strong>과 <strong>당일 숙성한 고기</strong>로 두 끼만 준비합니다.
+      </p>
+      <div class="hours-line">
+        <span>화–일 <b>11:30–21:30</b></span>
+        <span>브레이크 15:00–17:00</span>
+        <span>월요일 휴무</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="tel:010-0000-0000">🍽️ 예약 · 단체 문의하기</a>
+        <a class="btn btn-ghost" href="tel:010-0000-0000">📞 전화 걸기</a>
+        <a class="btn btn-ghost" href="#location">📍 오시는 길</a>
+      </div>
+    </section>
+
+    <!-- 2. 대표 메뉴 -->
+    <section class="card" id="menu">
+      <div class="sec-head">
+        <div class="sec-title">대표 메뉴</div>
+        <div class="sec-note">2인 이상 예약 추천</div>
+      </div>
+
+      <div class="dish-list">
+        <article class="dish">
+          <img class="dish-photo" src="./assets/menu-pasta.jpg" alt="트러플 버섯 크림 파스타" loading="lazy" />
+          <div class="dish-body">
+            <div class="dish-top">
+              <div class="dish-name">트러플 버섯 크림 파스타</div>
+              <div class="dish-price">18,000원</div>
+            </div>
+            <div class="dish-desc">생면에 진한 크림, 표고·양송이와 파르미지아노를 듬뿍 올렸습니다.</div>
+            <span class="tag">SIGNATURE</span>
+          </div>
+        </article>
+
+        <article class="dish">
+          <img class="dish-photo" src="./assets/menu-steak.jpg" alt="참숯 등심 스테이크" loading="lazy" />
+          <div class="dish-body">
+            <div class="dish-top">
+              <div class="dish-name">참숯 등심 스테이크 <span style="font-weight:500;font-size:13px;color:#a3948a">200g</span></div>
+              <div class="dish-price">32,000원</div>
+            </div>
+            <div class="dish-desc">하루 숙성한 등심을 참숯에 겉만 바삭하게, 감자 구이와 함께.</div>
+            <span class="tag">2인 추천</span>
+          </div>
+        </article>
+
+        <article class="dish">
+          <img class="dish-photo" src="./assets/menu-dessert.jpg" alt="애플 크럼블과 카페라떼" loading="lazy" />
+          <div class="dish-body">
+            <div class="dish-top">
+              <div class="dish-name">따뜻한 애플 크럼블</div>
+              <div class="dish-price">7,500원</div>
+            </div>
+            <div class="dish-desc">사과를 졸여 구운 크럼블에 바닐라 아이스크림 한 스쿱.</div>
+            <span class="tag">식사 후 인기</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 전체 가격표 -->
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-title">메뉴 · 가격표</div>
+        <div class="sec-note">VAT 포함</div>
+      </div>
+
+      <div class="price-group">
+        <div class="group-label">Pasta</div>
+        <div class="price-row">
+          <div><span class="p-name">트러플 버섯 크림 파스타</span><span class="p-sub">생면 · 표고 · 양송이</span></div>
+          <div class="p-val">18,000원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">감바스 알 아히요</span><span class="p-sub">새우 · 마늘 · 바게트 2조각</span></div>
+          <div class="p-val">16,000원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">토마토 라구 파스타</span><span class="p-sub">8시간 끓인 소고기 라구</span></div>
+          <div class="p-val">17,000원</div>
+        </div>
+      </div>
+
+      <div class="price-group">
+        <div class="group-label">Main</div>
+        <div class="price-row">
+          <div><span class="p-name">참숯 등심 스테이크 200g</span><span class="p-sub">감자 구이 · 통후추 소스</span></div>
+          <div class="p-val">32,000원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">허브 치킨 스테이크</span><span class="p-sub">닭다리살 · 구운 채소</span></div>
+          <div class="p-val">19,000원</div>
+        </div>
+      </div>
+
+      <div class="price-group">
+        <div class="group-label">Side &amp; Drinks</div>
+        <div class="price-row">
+          <div><span class="p-name">트러플 감자튀김</span></div>
+          <div class="p-val">8,000원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">그릭 샐러드</span></div>
+          <div class="p-val">9,500원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">카페라떼 / 아메리카노</span></div>
+          <div class="p-val">5,500원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">하우스 와인 (잔)</span></div>
+          <div class="p-val">8,000원</div>
+        </div>
+        <div class="price-row">
+          <div><span class="p-name">수제 레몬에이드</span></div>
+          <div class="p-val">6,500원</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 매장 안내 -->
+    <section class="card" id="location">
+      <div class="sec-head">
+        <div class="sec-title">매장 안내</div>
+        <div class="sec-note">예약 우선</div>
+      </div>
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-label">주소</span>
+          <span class="info-val"><strong>서울 마포구 성미산로 00-0, 1층</strong><br />연남동 골목 안쪽 · 홍대입구역 3번 출구 도보 9분</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">영업시간</span>
+          <span class="info-val">화–일 11:30 – 21:30<br />브레이크타임 15:00 – 17:00 (주방 20:50 마감)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">휴무일</span>
+          <span class="info-val">매주 월요일 · 명절 당일</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">주차</span>
+          <span class="info-val">전용 주차 없음 · 인근 공영주차장 1시간 지원</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">예약</span>
+          <span class="info-val">2인 이상 전화 예약 · 8인 이상 단체는 3일 전 문의</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">문의</span>
+          <span class="info-val"><strong>010-0000-0000</strong></span>
+        </div>
+      </div>
+      <div class="map-strip">
+        <div>
+          <div class="t">네이버지도 · 카카오맵에서 보기</div>
+          <div class="s">'온기 식탁'으로 검색하시면 바로 안내됩니다</div>
+        </div>
+        <div class="map-pin">📍</div>
+      </div>
+    </section>
+
+    <div class="footer">
+      온기 식탁 · 서울 마포구 성미산로 00-0 · 010-0000-0000<br />
+      본 페이지는 샘플 소개페이지입니다.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무드 네일 MOOD NAIL | 성수동 1:1 프라이빗 네일</title>
+  <meta name="description" content="성수동 프라이빗 네일 스튜디오 무드 네일. 100% 예약제, 하루 네 분만 모시는 1:1 시술. 원컬러·이달의 아트·패디·케어 가격 안내." />
+  <style>
+    :root {
+      --bg: #fbf6f3;
+      --card: #ffffff;
+      --ink: #3f3436;
+      --sub: #7c6b70;
+      --muted: #b0a0a4;
+      --rose: #b3767f;
+      --rose-soft: #f7e8e9;
+      --sand: #f2e8de;
+      --line: #f0e4e2;
+      --serif: "Nanum Myeongjo", "Noto Serif KR", "Apple SD Gothic Neo", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(120% 60% at 100% 0%, #f9eee9 0%, rgba(249,238,233,0) 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 0 16px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── 상단 ── */
+    .hero {
+      margin: 0 -16px;
+      padding: 26px 16px 0;
+    }
+    .hero-photo {
+      position: relative;
+      border-radius: 0 0 28px 28px;
+      overflow: hidden;
+      height: 250px;
+      background: #f2e8de;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-photo .veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255,250,247,0.05) 40%, rgba(255,250,247,0.72) 100%);
+    }
+    .brand {
+      text-align: center;
+      margin-top: -34px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .brand-en {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 4.2px;
+      color: var(--rose);
+      margin-top: 5px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 7px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ── 카드 ── */
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 22px rgba(150, 110, 110, 0.07);
+    }
+    .sec-head { margin-bottom: 15px; }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .sec-title small {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .sec-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ── 디지털 명함 ── */
+    .reserve-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--rose-soft);
+      color: #8f5560;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-bottom: 15px;
+    }
+    .intro {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+    .intro b { color: var(--ink); }
+    .hours {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      margin-bottom: 16px;
+    }
+    .hours div {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: var(--sub);
+      border-right: 1px solid var(--line);
+      line-height: 1.5;
+    }
+    .hours div:last-child { border-right: none; }
+    .hours b {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.2px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #c98b95, #b3767f);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(179, 118, 127, 0.28);
+    }
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-ghost {
+      background: #fdf7f5;
+      border: 1px solid var(--line);
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    /* ── 갤러리 ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .shot {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot.wide { grid-column: span 2; aspect-ratio: 16 / 11; }
+    .shot.sq { aspect-ratio: 1 / 1.08; }
+    .shot .cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 16px 11px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.1px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(60,40,44,0.62));
+      text-align: right;
+    }
+
+    /* ── 가격표 ── */
+    .menu-block { margin-bottom: 18px; }
+    .menu-block:last-child { margin-bottom: 0; }
+    .menu-label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--rose);
+      background: var(--rose-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 9px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .m-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .m-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; letter-spacing: -0.2px; }
+    .m-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      letter-spacing: -0.3px;
+      padding-top: 1px;
+    }
+    .m-price em {
+      display: block;
+      font-style: normal;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 1px;
+    }
+
+    /* ── 예약 안내 ── */
+    .note-list { display: flex; flex-direction: column; gap: 11px; }
+    .note {
+      display: flex;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--sub);
+      line-height: 1.6;
+      letter-spacing: -0.2px;
+    }
+    .note .ico { flex: 0 0 auto; font-size: 14px; line-height: 1.4; }
+    .note b { color: var(--ink); font-weight: 700; }
+
+    /* ── 매장 정보 ── */
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-row {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .info-label {
+      flex: 0 0 62px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      padding-top: 1px;
+    }
+    .info-val { flex: 1; color: var(--sub); line-height: 1.55; letter-spacing: -0.2px; }
+    .info-val b { color: var(--ink); }
+    .kakao-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      background: #fdf3e1;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .kakao-box .k-ico { font-size: 22px; }
+    .kakao-box .k-t { font-size: 12.5px; font-weight: 800; color: #7a5a32; letter-spacing: -0.2px; }
+    .kakao-box .k-s { font-size: 11.5px; color: #9c7f57; margin-top: 2px; letter-spacing: -0.2px; }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+      letter-spacing: -0.2px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-photo">
+      <img src="./assets/nail-interior.jpg" alt="무드 네일 스튜디오 내부" />
+      <div class="veil"></div>
+    </div>
+    <div class="brand">
+      <div class="brand-name">무드 네일</div>
+      <div class="brand-en">MOOD NAIL</div>
+      <div class="brand-sub">성수동 · 1:1 프라이빗 네일 스튜디오</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- 1. 디지털 명함 -->
+    <section class="card">
+      <div class="reserve-badge">🕊️ 100% 예약제 · 하루 네 분만</div>
+      <p class="intro">
+        다른 손님과 마주치지 않는 <b>1:1 단독 시술</b>.<br />
+        손 모양과 피부 톤을 먼저 보고, 가장 잘 어울리는 컬러를 함께 고릅니다.
+      </p>
+      <div class="hours">
+        <div><b>화–토</b>11:00 – 20:00</div>
+        <div><b>일</b>11:00 – 17:00</div>
+        <div><b>휴무</b>월요일</div>
+      </div>
+      <div class="btn-stack">
+        <a class="btn btn-primary" href="tel:010-0000-0000">🗓️ 예약 문의하기</a>
+        <div class="btn-row-2">
+          <a class="btn btn-ghost" href="#reserve">💬 카톡 문의</a>
+          <a class="btn btn-ghost" href="#location">📍 오시는 길</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 시술 갤러리 -->
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-title"><small>GALLERY</small>시술 갤러리</div>
+        <div class="sec-desc">매주 새로 올라오는 이달의 아트</div>
+      </div>
+      <div class="gallery">
+        <div class="shot wide">
+          <img src="./assets/nail-milky.jpg" alt="밀키 핑크 원컬러 젤네일" loading="lazy" />
+          <div class="cap">밀키 핑크 원컬러</div>
+        </div>
+        <div class="shot sq">
+          <img src="./assets/nail-french.jpg" alt="펄 크롬 프렌치 네일" loading="lazy" />
+          <div class="cap">펄 크롬 프렌치</div>
+        </div>
+        <div class="shot sq">
+          <img src="./assets/nail-floral.jpg" alt="플라워 아트 네일" loading="lazy" />
+          <div class="cap">이달의 아트 · 플라워</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 시술 가격표 -->
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-title"><small>PRICE</small>시술 가격표</div>
+        <div class="sec-desc">손 케어 포함 · 부가세 포함 금액입니다</div>
+      </div>
+
+      <div class="menu-block">
+        <div class="menu-label">ONE COLOR</div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">젤 원컬러</div>
+            <div class="m-desc">기본 손 케어 + 컬러 1색</div>
+          </div>
+          <div class="m-price">35,000원<em>약 60분</em></div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">젤 원컬러 + 매트/글로시</div>
+            <div class="m-desc">매트 · 자석 · 시럽 중 1가지</div>
+          </div>
+          <div class="m-price">40,000원<em>약 70분</em></div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">손 보강 (오버레이)</div>
+            <div class="m-desc">손톱이 약하신 분께 추천</div>
+          </div>
+          <div class="m-price">+10,000원<em>+20분</em></div>
+        </div>
+      </div>
+
+      <div class="menu-block">
+        <div class="menu-label">ART</div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">이달의 아트</div>
+            <div class="m-desc">매달 바뀌는 시즌 디자인 · 양손</div>
+          </div>
+          <div class="m-price">48,000원<em>약 80분</em></div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">파츠 · 글리터 아트</div>
+            <div class="m-desc">손톱 1~2개 포인트</div>
+          </div>
+          <div class="m-price">5,000원~<em>개당</em></div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">프렌치 · 라인 아트</div>
+            <div class="m-desc">양손 전체</div>
+          </div>
+          <div class="m-price">10,000원<em>추가</em></div>
+        </div>
+      </div>
+
+      <div class="menu-block">
+        <div class="menu-label">PEDICURE</div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">발 젤 원컬러</div>
+            <div class="m-desc">발톱 정리 + 컬러 1색</div>
+          </div>
+          <div class="m-price">39,000원<em>약 70분</em></div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="m-name">발 각질 케어 + 젤</div>
+            <div class="m-desc">발바닥 각질 정리 포함</div>
+          </div>
+          <div class="m-price">52,000원<em>약 90분</em></div>
+        </div>
+      </div>
+
+      <div class="menu-block">
+        <div class="menu-label">CARE / OFF</div>
+        <div class="menu-item">
+          <div><div class="m-name">젤 제거 (단독 방문)</div><div class="m-desc">타 매장 젤 포함</div></div>
+          <div class="m-price">10,000원</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="m-name">케어만 받기</div><div class="m-desc">큐티클 정리 · 보습 마사지</div></div>
+          <div class="m-price">25,000원<em>약 40분</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 예약 안내 -->
+    <section class="card" id="reserve">
+      <div class="sec-head">
+        <div class="sec-title"><small>RESERVATION</small>예약 안내</div>
+      </div>
+      <div class="note-list">
+        <div class="note">
+          <span class="ico">🗓️</span>
+          <div>예약은 <b>전화 또는 카카오톡 채널</b>로 받습니다. 원하시는 날짜와 시술을 함께 알려주세요.</div>
+        </div>
+        <div class="note">
+          <span class="ico">⏰</span>
+          <div>시술 시간은 <b>디자인에 따라 60~90분</b>입니다. 다음 예약이 있어 늦게 시작하면 시술을 줄여야 할 수 있어요.</div>
+        </div>
+        <div class="note">
+          <span class="ico">🤍</span>
+          <div>처음 오시면 <b>예약금 10,000원</b>을 받고 있습니다(현장 결제 시 차감). 당일 취소는 예약금이 환불되지 않습니다.</div>
+        </div>
+        <div class="note">
+          <span class="ico">🫧</span>
+          <div>손 케어가 끝나면 <b>마감 3주 유지</b>를 기준으로 다음 예약을 잡아드립니다. 제거만 원하실 때도 예약 부탁드려요.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 매장 정보 -->
+    <section class="card" id="location">
+      <div class="sec-head">
+        <div class="sec-title"><small>STUDIO</small>매장 정보</div>
+      </div>
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-label">주소</span>
+          <span class="info-val"><b>서울 성동구 연무장길 00, 2층 201호</b><br />성수역 3번 출구 도보 6분 · 공용 현관 비밀번호는 예약 확정 시 안내드립니다</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">영업시간</span>
+          <span class="info-val">화–토 11:00 – 20:00<br />일요일 11:00 – 17:00</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">휴무</span>
+          <span class="info-val">매주 월요일 · 공휴일은 인스타 공지</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">주차</span>
+          <span class="info-val">건물 주차 불가 · 성수 공영주차장 5분 거리</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">문의</span>
+          <span class="info-val"><b>010-0000-0000</b><br />카카오톡 채널 @무드네일</span>
+        </div>
+      </div>
+      <div class="kakao-box">
+        <div class="k-ico">💬</div>
+        <div>
+          <div class="k-t">카톡으로 사진 보내고 문의하기</div>
+          <div class="k-s">원하는 디자인 사진을 보내시면 가능 여부와 시간을 알려드려요</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      MOOD NAIL · 서울 성동구 연무장길 00 · 010-0000-0000<br />
+      본 페이지는 샘플 소개페이지입니다.
+    </div>
+  </div>
+</body>
+</html>
