@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>픽셀 게임샵 | 닌텐도·플스 신품/중고 전문</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #263349;
+      --text: #f8fafc;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --blue: #38bdf8;
+      --line: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 48px;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 20px;
+      border: 1px solid var(--line);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red-soft);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .shop-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .shop-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .shop-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .intro {
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 16px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      grid-column: span 2;
+    }
+    .btn-sub {
+      background: var(--card-soft);
+      color: var(--text);
+    }
+    .sec-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .sec-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .service-item {
+      background: var(--card-soft);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+    .service-item .icon { font-size: 20px; margin-bottom: 6px; }
+    .service-item .title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .service-item .desc { font-size: 12px; color: var(--muted); }
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--card-soft);
+      border-radius: 12px;
+    }
+    .item-name { font-size: 14px; font-weight: 700; }
+    .item-tag { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .item-price { font-size: 15px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { color: var(--muted); flex-shrink: 0; }
+    .info-val { text-align: right; font-weight: 600; }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. 디지털 명함 -->
+    <section class="card">
+      <span class="badge">영업중 · 11:00 ~ 21:00</span>
+      <div class="shop-head">
+        <div class="logo">🎮</div>
+        <div>
+          <div class="shop-name">픽셀 게임샵</div>
+          <div class="shop-sub">닌텐도 스위치 · PS5 신품/중고 매입·판매</div>
+        </div>
+      </div>
+      <p class="intro">
+        인기 타이틀 당일 바로 픽업 &amp; 안 쓰는 칩 최고가 매입!
+        재고 확인이나 매입 시세는 아래 버튼으로 바로 문의 주세요.
+      </p>
+      <div class="btn-grid">
+        <a class="btn btn-primary" href="#contact">💬 재고 · 매입 시세 카톡 문의</a>
+        <a class="btn btn-sub" href="tel:010-0000-0000">📞 전화 연결</a>
+        <a class="btn btn-sub" href="#location">📍 오시는 길</a>
+      </div>
+    </section>
+
+    <!-- 2. 주요 서비스 -->
+    <section class="card">
+      <div class="sec-title">주요 서비스</div>
+      <div class="sec-desc">방문 수령 및 당일 택배 발송 지원</div>
+      <div class="service-grid">
+        <div class="service-item">
+          <div class="icon">🕹️</div>
+          <div class="title">신품·중고 판매</div>
+          <div class="desc">스위치 · PS5 인기작 상시 보유</div>
+        </div>
+        <div class="service-item">
+          <div class="icon">💸</div>
+          <div class="title">즉시 현금 매입</div>
+          <div class="desc">본체 · 칩 검수 후 당일 정산</div>
+        </div>
+        <div class="service-item">
+          <div class="icon">🔄</div>
+          <div class="title">타이틀 교환</div>
+          <div class="desc">다 깬 칩 차액만 내고 바로 교체</div>
+        </div>
+        <div class="service-item">
+          <div class="icon">📦</div>
+          <div class="title">전국 택배 거래</div>
+          <div class="desc">오후 4시 전 주문 당일 출고</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 이번 주 인기 타이틀 -->
+    <section class="card">
+      <div class="sec-title">이번 주 인기 타이틀</div>
+      <div class="sec-desc">미개봉 신품 기준 · 매입/중고가는 문의 주세요</div>
+      <div class="price-list">
+        <div class="price-row">
+          <div>
+            <div class="item-name">젤다의 전설 지혜의 투영</div>
+            <div class="item-tag">닌텐도 스위치 · 한글판 미개봉</div>
+          </div>
+          <div class="item-price">56,000원</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="item-name">슈퍼 마리오 파티 잼버리</div>
+            <div class="item-tag">닌텐도 스위치 · 한글판 미개봉</div>
+          </div>
+          <div class="item-price">58,000원</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="item-name">별의 커비 Wii 디럭스</div>
+            <div class="item-tag">닌텐도 스위치 · 한글판 미개봉</div>
+          </div>
+          <div class="item-price">54,000원</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 매장 정보 -->
+    <section class="card" id="location">
+      <div class="sec-title">오시는 길 &amp; 영업시간</div>
+      <div class="sec-desc" id="contact">방문 전 전화 주시면 재고 미리 빼드려요</div>
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-label">주소</span>
+          <span class="info-val">서울 마포구 ○○동 000-00 1층</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">영업시간</span>
+          <span class="info-val">매일 11:00 ~ 21:00 (화요일 휴무)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">주차</span>
+          <span class="info-val">건물 뒤편 30분 무료 주차</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">문의</span>
+          <span class="info-val">010-0000-0000</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© 픽셀 게임샵 · 샘플 소개페이지</div>
+  </div>
+</body>
+</html>
